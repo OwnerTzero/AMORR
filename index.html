@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="coral">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ============================================================
+       VIEWPORT: esta línea es la que hace que la página se vea bien
+       en el celular. Sin ella, el celular muestra la página
+       "encogida" como si fuera de computadora.
+       ============================================================ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Color de la barra del navegador en el celular -->
+  <meta name="theme-color" content="#000000">
+  <title>Para ti Amorcito Diana</title>
+
+  <!-- 1) BOOTSTRAP (estilos listos: grilla, navbar, botones) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- 2) TIPOGRAFÍAS de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+
+  <!-- 3) TUS ESTILOS: van DESPUÉS de Bootstrap para poder cambiarle cosas -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Marca centrada en la parte superior. -->
+  <nav class="navbar navbar-dark nav-flor">
+    <div class="container justify-content-center justify-content-md-between">
+      <a class="navbar-brand marca" href="#inicio">Para ti Amorcito Diana</a>
+      <div class="nav-desktop d-none d-md-flex gap-4">
+        <a href="#fotos">Fotos</a>
+        <a href="#lugar">Nuestro lugar</a>
+        <a href="#tiempo">Tiempo juntos</a>
+        <a href="#carta">Carta</a>
+      </div>
+      <button type="button" id="tema-toggle" class="tema-toggle" aria-label="Cambiar color. Tema actual: Rosa coral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.8 2.8 0 0 0 2.1-4.7 1 1 0 0 1 .8-1.6H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7ZM7.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3.5-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg><span></span></button>
+      <span id="paso" class="paso-actual d-md-none">1 / 5</span>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO (lo primero que se ve)
+       Idea clave de Bootstrap: la GRILLA de 12 columnas.
+         col-12      → ocupa todo el ancho (celular)
+         col-md-6    → desde 768px ocupa la mitad (6 de 12)
+       En el HTML la flor va PRIMERO, así en celular aparece arriba
+       del texto. En pantallas grandes, "order-md-first" manda el
+       texto a la izquierda.
+       ============================================================ -->
+  <header id="inicio" class="hero">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+
+        <!-- COLUMNA 1: la flor -->
+        <div class="col-12 col-md-6 d-flex justify-content-center">
+          <!-- La flor está hecha solo con CSS (mira style.css, sección 5).
+               Cada <span class="petal"> es un pétalo; "--i" es su número
+               y CSS lo usa para rotarlo: 0°, 45°, 90°... -->
+          <div class="flower" role="img" aria-label="Una flor celeste">
+            <div class="stem"></div>
+            <div class="leaf leaf-l"></div>
+            <div class="leaf leaf-r"></div>
+            <div class="head">
+              <!-- 8 pétalos exteriores (grandes, claros) -->
+              <span class="petal" style="--i:0"></span>
+              <span class="petal" style="--i:1"></span>
+              <span class="petal" style="--i:2"></span>
+              <span class="petal" style="--i:3"></span>
+              <span class="petal" style="--i:4"></span>
+              <span class="petal" style="--i:5"></span>
+              <span class="petal" style="--i:6"></span>
+              <span class="petal" style="--i:7"></span>
+              <!-- 8 pétalos interiores (chicos, oscuros). La clase "in" los diferencia -->
+              <span class="petal in" style="--i:0"></span>
+              <span class="petal in" style="--i:1"></span>
+              <span class="petal in" style="--i:2"></span>
+              <span class="petal in" style="--i:3"></span>
+              <span class="petal in" style="--i:4"></span>
+              <span class="petal in" style="--i:5"></span>
+              <span class="petal in" style="--i:6"></span>
+              <span class="petal in" style="--i:7"></span>
+              <!-- el centro de la flor -->
+              <span class="centro"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Título y accesos directos, centrados. -->
+        <div class="col-12 col-md-6 order-md-first text-center text-md-start">
+          <h1 class="titulo">Contigo todo florece y se iluminan mis dias</h1>
+          <p class="lead texto-suave mx-auto">Un peque&ntilde;o recorrido por nuestros recuerdos. Elige a d&oacute;nde quieres ir.</p>
+
+          <!-- d-grid = los botones ocupan todo el ancho (cómodos para el dedo).
+               d-md-flex = en pantallas grandes vuelven a ser botones normales. -->
+          <div class="d-grid d-md-flex mt-4">
+            <a href="#fotos" class="btn btn-celeste">Empezar recorrido</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       GALERÍA (fondo celeste)
+       Aquí se ve la grilla en acción. Cada foto tiene dos clases:
+         col-6      → en celular caben 2 fotos por fila (6+6 = 12)
+         col-md-4   → desde 768px caben 3 por fila (4+4+4 = 12)
+       Una foto con col-12 ocupa toda la fila en celular.
+
+       "g-2" = espacio pequeño entre fotos; "g-md-3" = más grande en pantallas grandes.
+
+       VISOR DE FOTOS SIN JAVASCRIPT:
+       Cada foto es un enlace a "#ver-1", "#ver-2"... Más abajo hay una
+       capa con ese id, escondida. CSS la muestra cuando el enlace
+       apunta a ella (la pseudo-clase :target). Mira style.css, sección 8.
+       ============================================================ -->
+  <section id="fotos" class="seccion">
+    <div class="container">
+      <span class="etiqueta">RECUERDOS</span>
+      <h2 class="subtitulo">Nuestras fotos</h2>
+      <p class="intro">Toca cualquier foto para verla en grande. Para volver, toca la ✕ de la esquina o el fondo.</p>
+
+      <div class="row g-2 g-md-3">
+
+        <div class="col-6 col-md-4" id="f1">
+          <a class="foto r-vertical" href="#ver-1">
+            <span class="num-foto">1</span>
+            <img src="img/0.jpg" alt="Foto 1">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f2">
+          <a class="foto r-vertical" href="#ver-2">
+            <span class="num-foto">2</span>
+            <img src="img2/1-2.png" alt="Foto 2">
+          </a>
+        </div>
+
+        <!-- Esta foto es ancha en celular (col-12) y vertical en pantalla grande.
+             La clase "r-ancha-movil" cambia la proporción según el tamaño. -->
+        <div class="col-12 col-md-4" id="f3">
+          <a class="foto r-ancha-movil" href="#ver-3">
+            <span class="num-foto">3</span>
+            <img src="img/3.jpg" alt="Foto 3">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f4">
+          <a class="foto r-cuadrada" href="#ver-4">
+            <span class="num-foto">4</span>
+            <img src="img/4.jpg" alt="Foto 4">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f5">
+          <a class="foto r-cuadrada" href="#ver-5">
+            <span class="num-foto">5</span>
+            <img src="img/5.jpg" alt="Foto 5">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f6">
+          <a class="foto r-vertical" href="#ver-6">
+            <span class="num-foto">6</span>
+            <img src="img/6.jpg" alt="Foto 6">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f7">
+          <a class="foto r-vertical" href="#ver-7">
+            <span class="num-foto">7</span>
+            <img src="img/7.jpg" alt="Foto 7">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f8">
+          <a class="foto r-vertical" href="#ver-8">
+            <span class="num-foto">8</span>
+            <img src="img/8.jpg" alt="Foto 8">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f9">
+          <a class="foto r-vertical" href="#ver-9">
+            <span class="num-foto">9</span>
+            <img src="img/9.jpg" alt="Foto 9">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4" id="f10">
+          <a class="foto r-ancha-movil" href="#ver-10">
+            <span class="num-foto">10</span>
+            <img src="img/10.jpg" alt="Foto 10">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f11">
+          <a class="foto r-cuadrada" href="#ver-11">
+            <span class="num-foto">11</span>
+            <img src="img/11.jpg" alt="Foto 11">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f12">
+          <a class="foto r-cuadrada" href="#ver-12">
+            <span class="num-foto">12</span>
+            <img src="img/13.jpg" alt="Foto 12">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4" id="f13">
+          <a class="foto r-ancha-movil" href="#ver-13">
+            <span class="num-foto">13</span>
+            <img src="img2/15-16.png" alt="Foto 13">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f14">
+          <a class="foto r-cuadrada" href="#ver-14">
+            <span class="num-foto">14</span>
+            <img src="img/14.jpg" alt="Foto 14">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f15">
+          <a class="foto r-cuadrada" href="#ver-15">
+            <span class="num-foto">15</span>
+            <img src="img/21.jpg" alt="Foto 15">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4" id="f16">
+          <a class="foto r-ancha-movil" href="#ver-16">
+            <span class="num-foto">16</span>
+            <img src="img/26.jpg" alt="Foto 16">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f17">
+          <a class="foto r-cuadrada" href="#ver-17">
+            <span class="num-foto">17</span>
+            <img src="img2/17-18.png" alt="Foto 17">
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4" id="f18">
+          <a class="foto r-cuadrada" href="#ver-18">
+            <span class="num-foto">18</span>
+            <img src="img2/19-20.png" alt="Foto 18">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4" id="f17">
+          <a class="foto r-ancha-movil" href="#ver-17">
+            <span class="num-foto">17</span>
+            <img src="img2/5img.png" alt="Foto 17">
+          </a>
+        </div>
+
+      </div>
+      <div class="nav-pagina d-md-none"><a href="#inicio" class="btn-paso">&larr; Inicio</a><a href="#lugar" class="btn-paso btn-paso-sig">Nuestro lugar &rarr;</a></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NUESTRO LUGAR: una foto grande + texto
+       En celular: foto arriba, texto abajo (cada uno col-12).
+       Desde 768px: foto a la izquierda (7 columnas) y texto a la
+       derecha (5 columnas).
+       ============================================================ -->
+  <section id="lugar" class="seccion">
+    <div class="container">
+      <div class="row align-items-center gy-4 gx-md-5">
+        <div class="col-12 col-md-7">
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="caja-video">
+                <video controls playsinline preload="metadata" aria-label="Video 1 de nuestro lugar">
+                  <source src="videos/video2.mp4" type="video/mp4">
+                  Tu navegador no puede reproducir este video.
+                </video>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="caja-video">
+                <video controls playsinline preload="metadata" aria-label="Video 2 de nuestro lugar">
+                  <source src="videos/video1.mp4" type="video/mp4">
+                  Tu navegador no puede reproducir este video.
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-5">
+          <span class="etiqueta">UN MOMENTO ESPECIAL</span>
+          <h2 class="subtitulo">El día que nos conocimos</h2>
+          <p class="texto-suave">Bueno, como tal nos conocimos en el trabajo, no es un lugar tan especial como tal, pero ahora lo considero mas especial porque ahi sucedio nuestro primer beso, LA QUIERO MUCHOOO, no me especializo en hacer textos propios .-. Pero bueno, el momento que mas recuerdo con ganas es el 11 de noviembre, que fue cuando vine a recogerte, y salimos, junto con ello tambien la visita del Papa, no se si asi se escribe o lleva tilde, pero ese dia lo considero muyyyyy especiallllllll porque me declare, por segunda vez, pero esta vez si aceptastes, me hicistes muy feliz, con ello tambien que fue el inicio de nuestra historia de amor... </p>
+        </div>
+      </div>
+      <div class="nav-pagina d-md-none"><a href="#fotos" class="btn-paso">&larr; Fotos</a><a href="#tiempo" class="btn-paso btn-paso-sig">Tiempo juntos &rarr;</a></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTADOR (los números los cambia script.js cada segundo)
+       col-6 = 2 cuadros por fila en celular (queda 2x2)
+       col-md-3 = 4 cuadros en una fila en pantallas grandes
+       ============================================================ -->
+  <section id="tiempo" class="seccion seccion-borde">
+    <div class="container text-center">
+      <span class="etiqueta">CADA SEGUNDO CUENTA</span>
+      <h2 class="subtitulo">Nuestro tiempo juntos</h2>
+      <p class="texto-suave mx-auto">El contador muestra cuánto tiempo ha pasado desde nuestra fecha especial.</p>
+      <div class="row justify-content-center g-2 g-md-3 mt-1">
+        <div class="col-6 col-md-3"><div class="cifra"><span id="dias">0</span><small>días</small></div></div>
+        <div class="col-6 col-md-3"><div class="cifra"><span id="horas">0</span><small>horas</small></div></div>
+        <div class="col-6 col-md-3"><div class="cifra"><span id="minutos">0</span><small>minutos</small></div></div>
+        <div class="col-6 col-md-3"><div class="cifra"><span id="segundos">0</span><small>segundos</small></div></div>
+      </div>
+      <div class="nav-pagina d-md-none"><a href="#lugar" class="btn-paso">&larr; Lugar</a><a href="#carta" class="btn-paso btn-paso-sig">Leer la carta &rarr;</a></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CARTA
+       ============================================================ -->
+  <section id="carta" class="seccion">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-7">
+          <article class="tarjeta-carta">
+          <span class="etiqueta">PARA TI</span>
+          <h2 class="subtitulo">Una carta para ti</h2>
+          <p class="carta">Te amo mucho, suena raro asi empezar una carte, pero no sabes lo feliz que me haces sentir, me gusta tus mimos, tus labios, tus abrazos y cada vez que te acercas amor, te quiero mucho, te quiero porque siempre me apoyas y me motivas, eres lo mejor lo que me sucedio en el año, te amooo, no me canso de decirlo y por eso tambien te lo escribo en esta carta. MI loquita, me encanta tu comida :v pa no perder la constumbre xddd   Te quiero mucho amor</p>
+          <p class="carta mb-0">Con todo mi cariño y amor, para ti. <svg class="icono-corazon" viewBox="0 0 24 24" aria-label="corazón"><path d="M12 21s-8-4.6-8-11a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 10c0 6.4-8 11-8 11Z"/></svg></p>
+          </article>
+        </div>
+      </div>
+      <div class="nav-pagina d-md-none"><a href="#tiempo" class="btn-paso">&larr; Tiempo</a><a href="#inicio" class="btn-paso btn-paso-sig">Volver al inicio</a></div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="container text-center">
+      <small>Hecho con cariño, para ti.</small>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       VISORES DE FOTO (escondidos hasta que toques una foto)
+       Cada uno tiene un id (ver-1, ver-2...) que coincide con el
+       href de su foto. Tiene:
+         - un enlace de fondo (toca fuera de la foto para cerrar)
+         - la foto grande
+         - un botón ✕ que vuelve a la foto de la galería (#f1, #f2...)
+       Para agregar una foto nueva: copia un bloque, cambia los números.
+       ============================================================ -->
+  <div class="lightbox" id="ver-1"><a class="fondo" href="#f1" aria-label="Cerrar"></a><img src="https://placehold.co/1000x1250/000000/ffffff?text=Foto+1" alt="Foto 1 ampliada"><a class="cerrar" href="#f1" aria-label="Cerrar">&times;</a></div>
+  <div class="lightbox" id="ver-2"><a class="fondo" href="#f2" aria-label="Cerrar"></a><img src="https://placehold.co/1000x1250/000000/ffffff?text=Foto+2" alt="Foto 2 ampliada"><a class="cerrar" href="#f2" aria-label="Cerrar">&times;</a></div>
+  <div class="lightbox" id="ver-3"><a class="fondo" href="#f3" aria-label="Cerrar"></a><img src="https://placehold.co/1200x675/000000/ffffff?text=Foto+3" alt="Foto 3 ampliada"><a class="cerrar" href="#f3" aria-label="Cerrar">&times;</a></div>
+  <div class="lightbox" id="ver-4"><a class="fondo" href="#f4" aria-label="Cerrar"></a><img src="https://placehold.co/1000x1000/000000/ffffff?text=Foto+4" alt="Foto 4 ampliada"><a class="cerrar" href="#f4" aria-label="Cerrar">&times;</a></div>
+  <div class="lightbox" id="ver-5"><a class="fondo" href="#f5" aria-label="Cerrar"></a><img src="https://placehold.co/1000x1000/000000/ffffff?text=Foto+5" alt="Foto 5 ampliada"><a class="cerrar" href="#f5" aria-label="Cerrar">&times;</a></div>
+  <div class="lightbox" id="ver-6"><a class="fondo" href="#f6" aria-label="Cerrar"></a><img src="https://placehold.co/1200x675/000000/ffffff?text=Foto+6" alt="Foto 6 ampliada"><a class="cerrar" href="#f6" aria-label="Cerrar">&times;</a></div>
+  <div class="lightbox" id="ver-7"><a class="fondo" href="#f7" aria-label="Cerrar"></a><img src="https://placehold.co/1200x675/000000/ffffff?text=Nuestro+lugar" alt="Foto de nuestro lugar ampliada"><a class="cerrar" href="#f7" aria-label="Cerrar">&times;</a></div>
+  <!-- Tu JavaScript: solo el contador -->
+  <script src="script.js"></script>
+</body>
+</html>

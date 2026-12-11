@@ -1,0 +1,584 @@
+/* ==================================================================
+   style.css — hecho "mobile-first" (primero para celular)
+
+   IDEA CLAVE: los estilos de abajo (sin @media) son los del CELULAR.
+   Cuando la pantalla es más grande, un bloque
+       @media (min-width: 768px) { ... }
+   cambia solo lo necesario. Así el celular nunca carga de más.
+
+   ÍNDICE
+     1. Paleta de colores (variables)
+     2. Base: fondo, texto, tipografía
+     3. Navbar
+     4. Botones
+     5. Secciones
+     6. LA FLOR (solo CSS)
+     7. Fotos y proporciones
+     8. Visor de fotos (lightbox con :target)
+     9. Contador y carta
+    10. Pantallas más grandes (@media)
+    11. Accesibilidad
+   ================================================================== */
+
+
+/* ---------- 1. PALETA ----------
+   Una "variable" se define una vez y se usa con var(--nombre).
+   Si quieres otro celeste, cámbialo AQUÍ y se actualiza en toda la página. */
+:root {
+  --negro: #080507;
+  --celeste: #ff6b8b;
+  --celeste-claro: #ffe4eb;
+  --celeste-hondo: #e63963;
+  --azul-noche: #5c1026;
+  --superficie: #140a0f;
+  --superficie-alta: #211018;
+  --borde: rgba(255, 107, 139, .22);
+  --tallo-claro: #34b37a;
+  --tallo-oscuro: #134e35;
+  --nav-h: 56px;
+}
+
+:root[data-tema="girasol"] {
+  --negro: #070604;
+  --celeste: #ffbe3b;
+  --celeste-claro: #fff3d6;
+  --celeste-hondo: #f07c19;
+  --azul-noche: #6e2d06;
+  --superficie: #141008;
+  --superficie-alta: #211a0d;
+  --borde: rgba(255, 190, 59, .22);
+}
+
+:root[data-tema="orquidea"] {
+  --negro: #070409;
+  --celeste: #f472b6;
+  --celeste-claro: #fce7f3;
+  --celeste-hondo: #c026d3;
+  --azul-noche: #4a044e;
+  --superficie: #120917;
+  --superficie-alta: #1e0f26;
+  --borde: rgba(244, 114, 182, .22);
+}
+
+:root[data-tema="azul"] {
+  --negro: #000;
+  --celeste: #8ed1f5;
+  --celeste-claro: #cfeeff;
+  --celeste-hondo: #3a9bd1;
+  --azul-noche: #0d4a6e;
+  --superficie: #080b10;
+  --superficie-alta: #10151d;
+  --borde: rgba(207, 238, 255, .16);
+}
+
+
+/* ---------- 2. BASE ---------- */
+html { scroll-behavior: smooth; }   /* los enlaces #fotos, #carta... se deslizan suave */
+
+body {
+  background: var(--negro);
+  color: var(--celeste-claro);
+  font-family: "Figtree", system-ui, sans-serif;
+  font-size: 1.05rem;               /* un poco más grande: se lee mejor en celular */
+  line-height: 1.65;
+}
+
+h1, h2, .marca, .cifra span { font-family: "Fraunces", Georgia, serif; }
+
+/* clamp(mínimo, ideal, máximo): el texto crece con la pantalla pero con límites.
+   Aquí: nunca menor a 2.4rem, nunca mayor a 4.8rem, y entre medio usa 11% del ancho. */
+.titulo {
+  max-width: 14ch;
+  margin-inline: auto;
+  font-size: clamp(2.15rem, 9vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--celeste);
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+
+.subtitulo {
+  font-size: clamp(1.7rem, 7vw, 2.6rem);
+  font-weight: 500;
+  margin-bottom: .75rem;
+}
+
+.texto-suave { color: color-mix(in srgb, var(--celeste-claro) 82%, transparent); max-width: 46ch; }
+.intro { max-width: 60ch; margin-bottom: 1.5rem; }
+.etiqueta {
+  display: block;
+  margin-bottom: .5rem;
+  color: var(--celeste);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* ---------- 3. NAVBAR ---------- */
+.nav-flor { padding: .75rem 0; }
+.marca { color: var(--celeste) !important; font-size: 1.5rem; font-style: italic; }
+.nav-desktop a { color: var(--celeste-claro); text-decoration: none; }
+.nav-desktop a:hover, .nav-desktop a:focus-visible { color: var(--celeste); }
+.tema-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .45rem .75rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--celeste);
+  font: inherit;
+  font-size: .78rem;
+  line-height: 1;
+}
+.tema-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+.tema-toggle:hover { border-color: var(--celeste); }
+
+
+
+/* ---------- 4. BOTONES ----------
+   padding .9rem → altura mínima ~48px, el tamaño recomendado para tocar con el dedo. */
+.btn-celeste {
+  font-weight: 600;
+  padding: .9rem 1.5rem;
+  border-radius: 999px;             /* 999px = bordes totalmente redondos */
+  border: 2px solid var(--celeste);
+  transition: background .2s, color .2s;
+}
+.btn-celeste  { background: var(--celeste); color: var(--negro); }
+
+/* Hover solo en dispositivos con mouse. En celular el "hover" se queda
+   pegado después de tocar, y se ve raro; por eso lo protegemos. */
+@media (hover: hover) {
+  .btn-celeste:hover  { background: var(--celeste-claro); border-color: var(--celeste-claro); color: var(--negro); }
+}
+/* :active = mientras el dedo está apretando (sí funciona en celular) */
+.btn-celeste:active  { background: var(--celeste-claro); color: var(--negro); }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--celeste-claro); outline-offset: 3px; }
+
+
+/* ---------- 5. SECCIONES ---------- */
+.hero    { padding: 1rem 0 3rem; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--celeste-hondo) 12%, transparent), transparent 65%); }
+.seccion { padding: 3rem 0; }       /* en celular, menos espacio vertical */
+
+.seccion-borde {
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+.seccion-borde .subtitulo { color: var(--celeste); }
+
+
+/* ---------- 6. LA FLOR (solo CSS) ----------
+   Truco: todo se mide en "em". 1em = el font-size de .flower.
+   Cambias UN número (font-size) y la flor entera se agranda o achica.
+
+   min(4.2vw, 19px): en celular usa 4.2% del ancho de pantalla,
+   pero nunca más de 19px. Así cabe en cualquier celular. */
+.flower {
+  position: relative;
+  font-size: min(3.2vw, 14px);
+  width: 20em;
+  height: 31em;
+  transform-origin: 50% 100%;       /* se mece desde la base, como una flor real */
+  animation: mecer 7s ease-in-out 2.5s infinite alternate;
+}
+
+/* La cabeza de la flor: un cuadro de 20em donde se ponen los pétalos */
+.head { position: absolute; top: 0; left: 0; width: 20em; height: 20em; }
+
+/* PÉTALO:
+   1) Se coloca en el centro de la cabeza (left/top 50%).
+   2) Con margin negativo se sube para que su BASE quede en el centro.
+   3) transform-origin: 50% 100% = gira desde la base.
+   4) rotate(i × 45°) lo gira: 8 pétalos × 45° = 360° (vuelta completa).
+   5) border-radius con "/" da la forma de gota (más redondo arriba). */
+.petal {
+  --off: 0deg;                      /* giro extra (lo usan los pétalos interiores) */
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 5em; height: 8.6em;
+  margin-left: -2.5em;
+  margin-top: -8.6em;
+  border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%;
+  background: linear-gradient(to top, var(--celeste-hondo), var(--celeste) 55%, var(--celeste-claro));
+  transform-origin: 50% 100%;
+  transform: rotate(calc(var(--i) * 45deg + var(--off)));
+  animation: abrir 1.6s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: calc(var(--i) * 90ms);   /* cada pétalo se abre un poquito después */
+}
+
+/* Pétalos interiores: más chicos, más oscuros y girados 22.5° para
+   quedar ENTRE los exteriores. */
+.petal.in {
+  --off: 22.5deg;
+  width: 3.8em; height: 6.4em;
+  margin-left: -1.9em;
+  margin-top: -6.4em;
+  background: linear-gradient(to top, var(--azul-noche), var(--celeste-hondo));
+  animation-delay: calc(var(--i) * 90ms + 500ms);
+}
+
+/* Centro: negro, con un borde claro y puntitos hechos con radial-gradient */
+.centro {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 5.2em; height: 5.2em;
+  margin: -2.6em 0 0 -2.6em;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--celeste) 0 .13em, transparent .14em) 0 0 / .85em .85em,
+    var(--negro);
+  border: .35em solid var(--celeste-claro);
+  animation: aparecer 1s ease 1.2s both;
+}
+
+/* Tallo y hojas */
+.stem {
+  position: absolute;
+  left: 50%; top: 10em;
+  width: .55em; height: 21em;
+  margin-left: -.275em;
+  border-radius: 1em;
+  background: linear-gradient(to bottom, var(--tallo-claro), var(--tallo-oscuro));
+  transform-origin: top;
+  animation: crecer 1.4s ease-out both;
+}
+.leaf {
+  position: absolute;
+  top: 22em;
+  width: 6.5em; height: 3em;
+  background: linear-gradient(to right, var(--tallo-oscuro), var(--tallo-claro));
+  animation: aparecer 1s ease 1s both;
+}
+.leaf-l { right: 50%; margin-right: .2em; border-radius: 100% 0 100% 0; transform: rotate(-28deg); transform-origin: right center; }
+.leaf-r { left: 50%;  margin-left: .2em;  border-radius: 0 100% 0 100%; transform: rotate(28deg);  transform-origin: left center;
+          background: linear-gradient(to left, var(--tallo-oscuro), var(--tallo-claro)); }
+
+/* ANIMACIONES: @keyframes describe el "antes". Si solo escribes "from",
+   el navegador anima desde ahí hasta el estilo normal del elemento. */
+@keyframes abrir    { from { transform: rotate(calc(var(--i) * 45deg + var(--off))) scale(0); } }
+@keyframes crecer   { from { transform: scaleY(0); } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes mecer    { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+
+/* ---------- 7. FOTOS Y PROPORCIONES ----------
+   aspect-ratio fija la forma de la caja (ancho / alto).
+   object-fit: cover hace que la imagen LLENE la caja recortando
+   lo que sobre, sin deformarse. Así cualquier foto real encaja. */
+.foto {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 2px solid var(--borde);
+  background: var(--negro);
+  transition: border-color .35s ease;
+  -webkit-tap-highlight-color: transparent;   /* quita el destello gris al tocar en celular */
+}
+.foto img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity .35s ease, transform .5s ease;
+}
+.num-foto {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--celeste);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  transition: opacity .35s ease;
+}
+.foto.vista { border-color: var(--celeste); }
+.foto.vista img { opacity: 1; }
+.foto.vista .num-foto { opacity: 0; }
+.foto:not(.vista) img { transform: scale(1.015); }
+.foto.vista img { transform: scale(1); }
+.foto:focus-visible { outline: 3px solid var(--celeste-claro); outline-offset: 3px; }
+.foto:focus-visible:not(.vista) .num-foto { text-decoration: underline; }
+
+.caja-video {
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 2px solid var(--borde);
+  border-radius: 1rem;
+  background: var(--negro);
+}
+.caja-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cambia estas proporciones para probar cómo se ven tus fotos */
+.r-vertical   { aspect-ratio: 4 / 5; }
+.r-cuadrada   { aspect-ratio: 1 / 1; }
+.r-panoramica { aspect-ratio: 16 / 9; }
+.r-ancha-movil{ aspect-ratio: 16 / 9; }     /* ancha en celular (cambia en la sección 10) */
+
+
+/* ---------- 8. VISOR DE FOTOS (sin JavaScript) ----------
+   Por defecto está escondido (display: none).
+   :target = "el elemento al que apunta el enlace actual".
+   Si tocas <a href="#ver-1">, el elemento id="ver-1" pasa a ser
+   :target y entonces lo mostramos. Al tocar ✕, el enlace apunta a
+   otra cosa y vuelve a esconderse. */
+.lightbox {
+  position: fixed;
+  inset: 0;                         /* inset: 0 = top, right, bottom y left en 0 → pantalla completa */
+  z-index: 2000;                    /* por encima de todo */
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--negro);
+}
+.lightbox:target { display: flex; animation: aparecer .25s ease; }
+
+.lightbox img {
+  position: relative;               /* para quedar encima del enlace "fondo" */
+  display: block;
+  max-width: 100%;
+  max-height: 80svh;                /* svh = alto real visible en celular (sin barras del navegador) */
+  object-fit: contain;
+  opacity: 1;
+  background: var(--negro);
+  border-radius: 1rem;
+  border: 2px solid var(--celeste);
+}
+.foto-ampliada {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  max-height: 80svh;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.foto-ampliada img { opacity: 0; transition: opacity .3s ease; }
+.foto-ampliada.revelada img { opacity: 1; }
+.muro {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 2px solid var(--celeste);
+  border-radius: 1rem;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 34px, var(--borde) 35px 36px),
+    repeating-linear-gradient(90deg, transparent 0 44px, var(--borde) 45px 46px),
+    linear-gradient(145deg, color-mix(in srgb, var(--superficie-alta) 96%, transparent), var(--negro));
+  box-shadow: inset 0 0 2rem color-mix(in srgb, var(--celeste) 14%, transparent);
+  color: var(--celeste-claro);
+  text-align: center;
+  touch-action: manipulation;
+  user-select: none;
+  cursor: pointer;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.muro::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: var(--danio, 0);
+  background:
+    linear-gradient(118deg, transparent 0 43%, var(--celeste) 43.2% 43.7%, transparent 44%),
+    linear-gradient(32deg, transparent 0 54%, var(--celeste) 54.2% 54.7%, transparent 55%),
+    linear-gradient(156deg, transparent 0 68%, var(--celeste) 68.2% 68.7%, transparent 69%);
+  transition: opacity .16s ease;
+}
+.muro-estado { position: relative; z-index: 1; font-weight: 600; }
+.muro.golpeando { animation: golpe-muro .16s ease; }
+.muro.derribado { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.lightbox .fondo { position: absolute; inset: 0; z-index: 0; }   /* toca fuera de la foto para cerrar */
+.lightbox .cerrar {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 48px; height: 48px;        /* tamaño cómodo para el dedo */
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--celeste);
+  color: var(--negro);
+  font-size: 1.8rem;
+  line-height: 1;
+  text-decoration: none;
+  z-index: 3;
+}
+
+@keyframes golpe-muro {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-6px); }
+  65% { transform: translateX(6px); }
+}
+
+
+/* ---------- 9. CONTADOR Y CARTA ---------- */
+.cifra {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  padding: 1.1rem .5rem;
+}
+.cifra span {
+  display: block;
+  font-size: clamp(2rem, 10vw, 3.4rem);
+  color: var(--celeste);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tarjeta-carta {
+  padding: clamp(1.5rem, 6vw, 2.5rem);
+  border: 1px solid var(--borde);
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, var(--superficie-alta), var(--superficie));
+}
+
+.carta {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.pie { padding: 1.5rem 0; color: var(--celeste); border-top: 1px solid var(--borde); }
+
+.paso-actual {
+  position: absolute;
+  right: 1rem;
+  color: color-mix(in srgb, var(--celeste-claro) 58%, transparent);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.nav-pagina {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde);
+}
+.btn-paso {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  color: var(--celeste-claro);
+  font-size: .9rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.btn-paso-sig {
+  border-color: var(--celeste);
+  background: color-mix(in srgb, var(--celeste) 12%, transparent);
+  color: var(--celeste);
+}
+.icono-corazon { width: 1em; height: 1em; vertical-align: -.12em; fill: var(--celeste); }
+
+@keyframes desde-derecha {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes desde-izquierda {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+
+/* ---------- 10. PANTALLAS MÁS GRANDES ----------
+   min-width: 768px = "desde tablet hacia arriba" (igual que el md de Bootstrap).
+   Aquí solo escribimos lo que CAMBIA respecto al celular. */
+@media (min-width: 768px) {
+  body { font-size: 1.1rem; }
+  .hero    { padding: 3rem 0 5rem; }
+  .seccion { padding: 5rem 0; }
+  .titulo    { margin-left: 0; font-size: clamp(2.7rem, 4.5vw, 3.8rem); }
+  .subtitulo { font-size: clamp(2rem, 4vw, 2.6rem); }
+  .flower    { font-size: 19px; height: 33em; }
+
+  /* La foto ancha del celular pasa a ser vertical en pantalla grande */
+  .r-ancha-movil { aspect-ratio: 4 / 5; }
+
+  /* Zoom suave al pasar el mouse (solo con mouse) */
+  .foto img { transition: transform .5s ease; }
+}
+
+/* Tablets: conserva la composición de escritorio con proporciones más compactas. */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .nav-flor { padding: .5rem 0; }
+  .nav-flor .container { gap: .75rem; }
+  .marca { font-size: clamp(1.1rem, 2.2vw, 1.4rem); white-space: nowrap; }
+  .nav-desktop { gap: clamp(.5rem, 1.5vw, 1rem) !important; }
+  .nav-desktop a { font-size: clamp(.78rem, 1.25vw, .95rem); white-space: nowrap; }
+  .tema-toggle { min-height: 42px; padding: .4rem .55rem; }
+  .hero { padding: clamp(2rem, 4vw, 3rem) 0; }
+  .hero .row { --bs-gutter-x: clamp(1rem, 3vw, 2rem); }
+  .flower { font-size: clamp(14px, 1.7vw, 17px); height: 31em; }
+  .titulo { font-size: clamp(2.45rem, 4vw, 3.25rem); }
+  .seccion { padding: clamp(3rem, 5vw, 4rem) 0; }
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .foto:hover img { transform: scale(1.05); }
+}
+
+/* En celular, cada seccion funciona como una pantalla independiente. */
+@media (max-width: 767.98px) {
+  .hero, .seccion { padding: 1.25rem 0; }
+  .seccion .container { width: 100%; }
+  #fotos .intro { margin-bottom: .75rem; }
+  #fotos .row { --bs-gutter-y: .5rem; }
+}
+
+@media (max-width: 767.98px) {
+  html.modo-pantallas, body.modo-pantallas { width: 100%; height: 100%; overflow: hidden; }
+  .modo-pantallas .nav-flor { position: absolute; inset: 0 0 auto; z-index: 20; height: calc(var(--nav-h) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); background: var(--negro); }
+  .modo-pantallas .nav-flor .container { position: relative; }
+  .modo-pantallas .marca { position: absolute; left: 50%; transform: translateX(-50%); }
+  .modo-pantallas .tema-toggle { position: absolute; left: 0; }
+  .modo-pantallas .hero, .modo-pantallas .seccion {
+    display: none;
+    position: fixed;
+    inset: var(--nav-h) 0 0 0;
+    min-height: 0;
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 1.5rem 0 calc(2rem + env(safe-area-inset-bottom));
+  }
+  .modo-pantallas .hero.pantalla-activa, .modo-pantallas .seccion.pantalla-activa { display: flex; }
+  .modo-pantallas .pantalla-activa.dir-adelante { animation: desde-derecha .28s ease both; }
+  .modo-pantallas .pantalla-activa.dir-atras { animation: desde-izquierda .28s ease both; }
+  .modo-pantallas .container { margin-block: auto; }
+  .modo-pantallas #fotos .container { margin-block: 0; }
+  .modo-pantallas .pie { display: none; }
+}
+
+
+/* ---------- 11. ACCESIBILIDAD ----------
+   Si la persona activó "reducir movimiento" en su celular, apagamos las animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
